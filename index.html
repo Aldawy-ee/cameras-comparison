@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مقارنة فنية: كاميرات Hikvision (القديمة مقابل البدائل المقترحة)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#131c2e',
+                            900: '#0f172a',
+                            950: '#070b14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* خلفية شبكية هندسية */
+        .tech-grid {
+            background-image: linear-gradient(to right, rgba(51, 65, 85, 0.16) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(51, 65, 85, 0.16) 1px, transparent 1px);
+            background-size: 26px 26px;
+        }
+
+        /* تنسيق الطباعة وتصدير PDF */
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .no-print { display: none !important; }
+            .print-break { page-break-before: always; }
+            .print-card {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                box-shadow: none !important;
+            }
+            header {
+                position: static !important;
+                background: #ffffff !important;
+                border-bottom: 2px solid #cbd5e1 !important;
+            }
+            table, th, td { border-color: #cbd5e1 !important; }
+            .text-slate-300, .text-slate-400, .text-slate-200 { color: #334155 !important; }
+            .text-white { color: #0f172a !important; }
+            .tech-grid { background-color: #f1f5f9 !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+    <!-- ==================== الهيدر العلوي ==================== -->
+    <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight">مقارنة فنية: كاميرات Hikvision (القديمة مقابل البدائل المقترحة)</h1>
+                        <p class="text-xs sm:text-sm text-slate-400">عرض موضوعي للمواصفات الفنية والفروقات الرقمية والتقنية بين الموديلات</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 no-print">
+                    <a href="#cam1-section" class="hidden md:inline-flex px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">البند 1: Bullet</a>
+                    <a href="#cam2-section" class="hidden md:inline-flex px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">البند 2: Dome</a>
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold shadow-lg shadow-sky-600/20 transition-all cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                        </svg>
+                        طباعة / PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي المتدفق عمودياً (بدون تبويبات) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- أهم الملاحظات والنقاط المختصرة (محايدة بالكامل بدون توصيات) -->
+        <section class="bg-slate-900 border border-slate-800 rounded-2xl p-6 print-card space-y-5">
+            <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+                <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-500/30 flex items-center justify-center text-sky-400 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h2 class="text-lg font-extrabold text-white">أهم الملاحظات والنقاط المختصرة</h2>
+                    <p class="text-xs text-slate-400">ملخص سريع للفروقات الفنية المرصودة في الكاميرتين</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                <!-- ملاحظات الكاميرا الأولى -->
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-5 space-y-3 print-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+                        <h3 class="text-sm font-bold text-white">الكاميرا الأولى (Bullet Varifocal)</h3>
+                        <span class="font-mono text-[11px] text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-md" dir="ltr">DS-2CD1643G0-I(Z) → DS-2CD1663G2-LIZU</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>دقة أعلى: <strong class="text-white">6MP</strong> بدلاً من <strong class="text-slate-200">4MP</strong>، وحساس صورة أكبر.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>إضاءة ذكية مزدوجة (<strong class="text-white">IR + ضوء أبيض</strong> للتصوير الملون ليلاً عند الحركة).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>إضافة مايك مدمج وخاصية <strong class="text-white">Motion Detection 2.0</strong> (تمييز الإنسان والمركبات).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>تخزين كارت ميموري حتى <strong class="text-white">512GB</strong> (بدلاً من 256GB) و Bitrate حتى <strong class="text-white">16Mbps</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>خامة الهيكل: <strong class="text-white">معدن وبلاستيك (~750 جم)</strong> بدلاً من معدن بالكامل (~1035 جم).</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ملاحظات الكاميرا الثانية -->
+                <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-5 space-y-3 print-card">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+                        <h3 class="text-sm font-bold text-white">الكاميرا الثانية (Dome Fixed)</h3>
+                        <span class="font-mono text-[11px] text-sky-300 bg-sky-500/10 border border-sky-500/20 px-2.5 py-0.5 rounded-md" dir="ltr">DS-2CD2123G0-IU → DS-2CD1123G0-IUF</span>
+                    </div>
+                    <ul class="space-y-2.5 text-sm text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>تغيير الفئة من <strong class="text-white">Pro Series (2xxx)</strong> إلى <strong class="text-white">Value Series (1xxx)</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>موازنة الإضاءة: <strong class="text-white">Digital WDR</strong> بدلاً من <strong class="text-slate-200">120 dB True WDR</strong>.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>عدم وجود <strong class="text-white">Smart Events</strong> (Line Crossing, Intrusion, Face Detection).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>البث: <strong class="text-white">2 Streams</strong> بدلاً من 3 Streams، و Bitrate حتى <strong class="text-white">8Mbps</strong> بدلاً من 16Mbps.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>خامة الهيكل: <strong class="text-white">معدن وبلاستيك (~410 جم)</strong> بدلاً من معدن (~570 جم).</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-2 shrink-0"></span>
+                            <span>تخزين كارت ميموري حتى <strong class="text-white">256GB</strong> (بدلاً من 128GB).</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ملخص رقمي محايد للبيانات -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 print-card">
+                <p class="text-xs font-semibold text-slate-400">عدد البنود المقارنة</p>
+                <p class="text-3xl font-black text-white mt-2">2</p>
+                <p class="text-xs text-slate-500 mt-1">1 Bullet • 1 Dome</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 print-card">
+                <p class="text-xs font-semibold text-slate-400">بنود مقارنة الكاميرا 1</p>
+                <p class="text-3xl font-black text-sky-400 mt-2">15</p>
+                <p class="text-xs text-slate-500 mt-1">مواصفة فنية</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 print-card">
+                <p class="text-xs font-semibold text-slate-400">بنود مقارنة الكاميرا 2</p>
+                <p class="text-3xl font-black text-sky-400 mt-2">12</p>
+                <p class="text-xs text-slate-500 mt-1">مواصفة فنية</p>
+            </div>
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 print-card">
+                <p class="text-xs font-semibold text-slate-400">إجمالي المواصفات المرصودة</p>
+                <p class="text-3xl font-black text-white mt-2">27</p>
+                <p class="text-xs text-slate-500 mt-1">بيانات فنية فقط</p>
+            </div>
+        </section>
+
+        <!-- ==================== القسم الأول: الكاميرا الأولى (Bullet Varifocal) ==================== -->
+        <section id="cam1-section" class="space-y-6 scroll-mt-24">
+            <div class="border-b border-slate-800 pb-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-2">
+                    البند الأول • Bullet Varifocal
+                </span>
+                <h2 class="text-2xl font-extrabold text-white">DS-2CD1643G0-I(Z) مقابل DS-2CD1663G2-LIZU (2.8-12MM)</h2>
+                <p class="text-sm text-slate-400 mt-1 font-mono" dir="ltr">DS-2CD1643G0-I(Z) (Obsolete)  vs  DS-2CD1663G2-LIZU (2.8-12MM) (Proposed)</p>
+            </div>
+
+            <!-- بطاقات الرسومات الهندسية SVG -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- بطاقة القديمة: DS-2CD1643G0-I(Z) -->
+                <div class="bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden print-card flex flex-col">
+                    <div class="bg-slate-850 px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">الموديل القديم (Obsolete)</span>
+                            <h3 class="font-mono text-base font-bold text-white" dir="ltr">DS-2CD1643G0-I(Z)</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700">Value Series (G0)</span>
+                    </div>
+
+                    <div class="tech-grid bg-slate-950/80 p-6 flex items-center justify-center relative border-b border-slate-800">
+                        <span class="absolute top-3 right-3 text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded">EXIR 2.0 (IR Only)</span>
+                        <span class="absolute bottom-3 left-3 text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded">Full Metal • ~1035g</span>
+                        <svg viewBox="0 0 420 200" class="w-full max-w-md h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم هندسي لكاميرا DS-2CD1643G0-I(Z)">
+                            <!-- قاعدة التثبيت الجدارية -->
+                            <rect x="28" y="88" width="16" height="72" rx="4" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                            <circle cx="36" cy="100" r="3" fill="#475569"/>
+                            <circle cx="36" cy="148" r="3" fill="#475569"/>
+                            <!-- ذراع التثبيت -->
+                            <path d="M44 114 L98 114 L122 104 L122 128 L98 136 L44 136 Z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+                            <circle cx="102" cy="122" r="9" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                            <circle cx="102" cy="122" r="4" fill="#334155"/>
+                            <!-- جسم الكاميرا المعدني -->
+                            <rect x="112" y="54" width="188" height="74" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+                            <!-- مظلة شمسية علوية -->
+                            <path d="M108 50 L314 50 C324 50 328 58 320 62 L112 62 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                            <!-- خط جانبي -->
+                            <rect x="128" y="76" width="132" height="5" rx="2" fill="#334155"/>
+                            <text x="132" y="106" fill="#475569" font-family="sans-serif" font-weight="800" font-size="11" letter-spacing="1">HIKVISION</text>
+                            <text x="132" y="118" fill="#64748b" font-family="monospace" font-size="8">4MP • 2.8-12mm • Motorized</text>
+                            <!-- الواجهة الأمامية السوداء -->
+                            <path d="M298 54 L318 58 L318 124 L298 128 Z" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                            <!-- مصابيح EXIR 2.0 IR فقط -->
+                            <rect x="303" y="65" width="10" height="14" rx="2" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+                            <circle cx="308" cy="72" r="2.5" fill="#ef4444" opacity="0.85"/>
+                            <rect x="303" y="103" width="10" height="14" rx="2" fill="#1e293b" stroke="#ef4444" stroke-width="1.2"/>
+                            <circle cx="308" cy="110" r="2.5" fill="#ef4444" opacity="0.85"/>
+                            <!-- العدسة المتغيرة 2.8-12mm -->
+                            <ellipse cx="318" cy="91" rx="8" ry="18" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                            <ellipse cx="320" cy="91" rx="5" ry="12" fill="#0ea5e9" opacity="0.55"/>
+                            <ellipse cx="321" cy="87" rx="2" ry="4" fill="#ffffff" opacity="0.7"/>
+                            <!-- إشارة العدسة -->
+                            <line x1="330" y1="86" x2="380" y2="66" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"/>
+                            <line x1="330" y1="96" x2="380" y2="116" stroke="#64748b" stroke-width="1" stroke-dasharray="4 3"/>
+                            <text x="342" y="94" fill="#94a3b8" font-family="monospace" font-size="9">IR Only</text>
+                        </svg>
+                    </div>
+
+                    <div class="p-4 grid grid-cols-2 gap-3 text-xs">
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الدقة والحساس</span>
+                            <strong class="text-white text-sm">4 MP • 1/3" CMOS</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الإضاءة الليلية</span>
+                            <strong class="text-slate-200 text-sm">EXIR 2.0 (IR فقط)</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الصوت</span>
+                            <strong class="text-slate-200 text-sm">بدون مايك مدمج</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">كشف الحركة</span>
+                            <strong class="text-slate-200 text-sm">Basic Motion</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة المقترحة: DS-2CD1663G2-LIZU -->
+                <div class="bg-slate-900 border border-sky-500/40 rounded-2xl overflow-hidden print-card flex flex-col">
+                    <div class="bg-sky-500/10 px-5 py-3.5 border-b border-sky-500/20 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold text-sky-400 uppercase tracking-wider">الموديل المقترح (Proposed)</span>
+                            <h3 class="font-mono text-base font-bold text-white" dir="ltr">DS-2CD1663G2-LIZU</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/30">Value Series (G2)</span>
+                    </div>
+
+                    <div class="tech-grid bg-slate-950/80 p-6 flex items-center justify-center relative border-b border-sky-500/20">
+                        <span class="absolute top-3 right-3 text-[10px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded">Smart Hybrid Light</span>
+                        <span class="absolute top-3 left-3 text-[10px] font-mono text-sky-300 bg-sky-500/10 border border-sky-500/30 px-2 py-0.5 rounded">Built-in Mic</span>
+                        <span class="absolute bottom-3 left-3 text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded">Metal + Plastic • ~750g</span>
+                        <svg viewBox="0 0 420 200" class="w-full max-w-md h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم هندسي لكاميرا DS-2CD1663G2-LIZU">
+                            <defs>
+                                <radialGradient id="warmLight" cx="0%" cy="50%" r="100%">
+                                    <stop offset="0%" stop-color="#fde047" stop-opacity="0.4"/>
+                                    <stop offset="100%" stop-color="#fde047" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+                            <!-- هالة الضوء الأبيض الدافئ -->
+                            <polygon points="318,70 410,36 410,146 318,112" fill="url(#warmLight)"/>
+                            <!-- قاعدة التثبيت الجدارية -->
+                            <rect x="28" y="88" width="16" height="72" rx="4" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+                            <circle cx="36" cy="100" r="3" fill="#475569"/>
+                            <circle cx="36" cy="148" r="3" fill="#475569"/>
+                            <!-- ذراع التثبيت -->
+                            <path d="M44 114 L98 114 L122 104 L122 128 L98 136 L44 136 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                            <circle cx="102" cy="122" r="9" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+                            <circle cx="102" cy="122" r="4" fill="#0f172a"/>
+                            <!-- جسم الكاميرا المطور -->
+                            <rect x="112" y="54" width="188" height="74" rx="10" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.8"/>
+                            <!-- مظلة شمسية علوية -->
+                            <path d="M108 49 L314 49 C325 49 328 58 320 62 L112 62 Z" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+                            <!-- فتحة المايك المدمج -->
+                            <g transform="translate(260, 114)">
+                                <rect x="0" y="0" width="22" height="9" rx="4" fill="#0f172a"/>
+                                <circle cx="5" cy="4.5" r="1.4" fill="#38bdf8"/>
+                                <circle cx="11" cy="4.5" r="1.4" fill="#38bdf8"/>
+                                <circle cx="17" cy="4.5" r="1.4" fill="#38bdf8"/>
+                            </g>
+                            <text x="247" y="142" fill="#38bdf8" font-family="monospace" font-size="8.5" font-weight="bold">Built-in Mic</text>
+                            <line x1="271" y1="124" x2="271" y2="132" stroke="#38bdf8" stroke-width="1"/>
+                            <text x="132" y="96" fill="#0f172a" font-family="sans-serif" font-weight="900" font-size="11" letter-spacing="1">HIKVISION</text>
+                            <text x="132" y="110" fill="#0284c7" font-family="monospace" font-weight="bold" font-size="8.5">6MP • G2 • Motion 2.0</text>
+                            <!-- الواجهة الأمامية السوداء -->
+                            <path d="M298 54 L318 58 L318 124 L298 128 Z" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                            <!-- Smart Hybrid Light (ضوء أبيض + IR) -->
+                            <rect x="302" y="64" width="12" height="15" rx="3" fill="#422006" stroke="#facc15" stroke-width="1.5"/>
+                            <circle cx="308" cy="71.5" r="3.5" fill="#fef08a"/>
+                            <rect x="302" y="103" width="12" height="15" rx="3" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+                            <circle cx="308" cy="110.5" r="3" fill="#f87171"/>
+                            <!-- العدسة المتغيرة 2.8-12mm -->
+                            <ellipse cx="318" cy="91" rx="8" ry="18" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                            <ellipse cx="320" cy="91" rx="5.2" ry="12" fill="#38bdf8" opacity="0.75"/>
+                            <ellipse cx="321" cy="87" rx="2" ry="4" fill="#ffffff" opacity="0.85"/>
+                            <text x="336" y="88" fill="#fde047" font-family="monospace" font-size="9" font-weight="bold">IR + White</text>
+                            <text x="336" y="100" fill="#94a3b8" font-family="monospace" font-size="8">2.8-12mm</text>
+                        </svg>
+                    </div>
+
+                    <div class="p-4 grid grid-cols-2 gap-3 text-xs">
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الدقة والحساس</span>
+                            <strong class="text-white text-sm">6 MP • 1/2.4" CMOS</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الإضاءة الليلية</span>
+                            <strong class="text-slate-200 text-sm">Smart Hybrid Light</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الصوت</span>
+                            <strong class="text-slate-200 text-sm">مايك مدمج (Built-in Mic)</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">كشف الحركة</span>
+                            <strong class="text-slate-200 text-sm">Motion Detection 2.0</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول المقارنة التفصيلية للكاميرا 1 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 print-card">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
+                    <h3 class="text-lg font-bold text-white">جدول المواصفات الفنية (15 بند)</h3>
+                    <div class="flex flex-wrap items-center gap-2 no-print" data-filter-group="cam1">
+                        <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white cursor-pointer">الكل (15)</button>
+                        <button data-filter="diff" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 cursor-pointer">المختلف فقط (11)</button>
+                        <button data-filter="same" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">المتطابق (4)</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950/70 text-slate-400 text-xs uppercase border-b border-slate-800">
+                                <th class="py-3.5 px-4 font-bold rounded-tr-xl">وجه المقارنة</th>
+                                <th class="py-3.5 px-4 font-bold">القديمة: DS-2CD1643G0-I(Z)</th>
+                                <th class="py-3.5 px-4 font-bold text-sky-300">المقترحة: DS-2CD1663G2-LIZU</th>
+                                <th class="py-3.5 px-4 font-bold rounded-tl-xl">الفارق الفني</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-cam1" class="divide-y divide-slate-800/80 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- فاصل بين القسمين -->
+        <div class="border-t border-slate-800/80 print-break"></div>
+
+        <!-- ==================== القسم الثاني: الكاميرا الثانية (Dome Fixed) ==================== -->
+        <section id="cam2-section" class="space-y-6 scroll-mt-24">
+            <div class="border-b border-slate-800 pb-4">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-2">
+                    البند الثاني • Dome Fixed
+                </span>
+                <h2 class="text-2xl font-extrabold text-white">DS-2CD2123G0-IU مقابل DS-2CD1123G0-IUF (2.8mm)(C)(O-STD)</h2>
+                <p class="text-sm text-slate-400 mt-1 font-mono" dir="ltr">DS-2CD2123G0-IU (Obsolete)  vs  DS-2CD1123G0-IUF (2.8mm)(C)(O-STD) (Proposed)</p>
+            </div>
+
+            <!-- بطاقات الرسومات الهندسية SVG -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- بطاقة القديمة: DS-2CD2123G0-IU -->
+                <div class="bg-slate-900 border border-slate-700/80 rounded-2xl overflow-hidden print-card flex flex-col">
+                    <div class="bg-slate-850 px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">الموديل القديم (Obsolete)</span>
+                            <h3 class="font-mono text-base font-bold text-white" dir="ltr">DS-2CD2123G0-IU</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold border border-slate-700">Pro Series</span>
+                    </div>
+
+                    <div class="tech-grid bg-slate-950/80 p-6 flex items-center justify-center relative border-b border-slate-800">
+                        <span class="absolute top-3 right-3 text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded">120dB True WDR</span>
+                        <span class="absolute top-3 left-3 text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded">Smart Events</span>
+                        <span class="absolute bottom-3 left-3 text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded">Metal • ~570g • IK10</span>
+                        <svg viewBox="0 0 380 200" class="w-full max-w-sm h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم هندسي لكاميرا DS-2CD2123G0-IU">
+                            <!-- القاعدة المعدنية الدائرية -->
+                            <ellipse cx="190" cy="148" rx="112" ry="26" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                            <path d="M78 148 L78 134 C78 120 128 110 190 110 C252 110 302 120 302 134 L302 148 Z" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+                            <!-- مسامير التثبيت IK10 -->
+                            <circle cx="105" cy="144" r="3.5" fill="#334155"/>
+                            <circle cx="275" cy="144" r="3.5" fill="#334155"/>
+                            <!-- الإطار الأسود الداخلي -->
+                            <ellipse cx="190" cy="128" rx="76" ry="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+                            <!-- القبة الشفافة -->
+                            <path d="M114 128 A76 74 0 0 1 266 128 Z" fill="#0f172a" fill-opacity="0.88" stroke="#94a3b8" stroke-width="1.5"/>
+                            <!-- انعكاس الزجاج -->
+                            <path d="M132 104 A60 56 0 0 1 178 66" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.28"/>
+                            <!-- العدسة الداخلية -->
+                            <circle cx="190" cy="100" r="22" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                            <circle cx="190" cy="100" r="13" fill="#0ea5e9" opacity="0.55"/>
+                            <circle cx="186" cy="96" r="4" fill="#ffffff" opacity="0.75"/>
+                            <!-- مصابيح IR -->
+                            <circle cx="152" cy="106" r="4" fill="#ef4444" opacity="0.7"/>
+                            <circle cx="228" cy="106" r="4" fill="#ef4444" opacity="0.7"/>
+                            <text x="190" y="160" text-anchor="middle" fill="#0f172a" font-family="sans-serif" font-weight="900" font-size="10" letter-spacing="1">HIKVISION • PRO</text>
+                        </svg>
+                    </div>
+
+                    <div class="p-4 grid grid-cols-2 gap-3 text-xs">
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">موازنة الإضاءة WDR</span>
+                            <strong class="text-white text-sm">120 dB True WDR</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الأحداث الذكية</span>
+                            <strong class="text-white text-sm">Line / Intrusion / Face</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">عدد البث (Streams)</span>
+                            <strong class="text-white text-sm">3 Streams</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الهيكل والوزن</span>
+                            <strong class="text-white text-sm">معدن (~570 جم)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- بطاقة المقترحة: DS-2CD1123G0-IUF -->
+                <div class="bg-slate-900 border border-sky-500/40 rounded-2xl overflow-hidden print-card flex flex-col">
+                    <div class="bg-sky-500/10 px-5 py-3.5 border-b border-sky-500/20 flex items-center justify-between">
+                        <div>
+                            <span class="text-[11px] font-bold text-sky-400 uppercase tracking-wider">الموديل المقترح (Proposed)</span>
+                            <h3 class="font-mono text-base font-bold text-white" dir="ltr">DS-2CD1123G0-IUF</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-500/30">Value Series</span>
+                    </div>
+
+                    <div class="tech-grid bg-slate-950/80 p-6 flex items-center justify-center relative border-b border-sky-500/20">
+                        <span class="absolute top-3 right-3 text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded">Digital WDR (DWDR)</span>
+                        <span class="absolute top-3 left-3 text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded">Basic Motion</span>
+                        <span class="absolute bottom-3 left-3 text-[10px] font-mono text-slate-300 bg-slate-900/90 border border-slate-700 px-2 py-0.5 rounded">Metal + Plastic • ~410g</span>
+                        <svg viewBox="0 0 380 200" class="w-full max-w-sm h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم هندسي لكاميرا DS-2CD1123G0-IUF">
+                            <!-- القاعدة الدائرية -->
+                            <ellipse cx="190" cy="148" rx="98" ry="22" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="6 3"/>
+                            <path d="M92 148 L92 135 C92 122 136 112 190 112 C244 112 288 122 288 135 L288 148 Z" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+                            <!-- القبة الشفافة -->
+                            <ellipse cx="190" cy="128" rx="68" ry="15" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+                            <path d="M122 128 A68 66 0 0 1 258 128 Z" fill="#1e293b" fill-opacity="0.82" stroke="#38bdf8" stroke-width="1.2"/>
+                            <!-- لمعة -->
+                            <path d="M140 105 A52 48 0 0 1 178 72" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.22"/>
+                            <!-- العدسة الداخلية -->
+                            <circle cx="190" cy="102" r="19" fill="#0f172a" stroke="#64748b" stroke-width="1.8"/>
+                            <circle cx="190" cy="102" r="10" fill="#64748b" opacity="0.6"/>
+                            <circle cx="187" cy="99" r="3" fill="#ffffff" opacity="0.6"/>
+                            <text x="190" y="159" text-anchor="middle" fill="#64748b" font-family="sans-serif" font-weight="800" font-size="9.5" letter-spacing="0.5">HIKVISION • VALUE</text>
+                        </svg>
+                    </div>
+
+                    <div class="p-4 grid grid-cols-2 gap-3 text-xs">
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">موازنة الإضاءة WDR</span>
+                            <strong class="text-slate-200 text-sm">Digital WDR (DWDR)</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الأحداث الذكية</span>
+                            <strong class="text-slate-200 text-sm">لا توجد (Basic Motion)</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">عدد البث (Streams)</span>
+                            <strong class="text-slate-200 text-sm">2 Streams</strong>
+                        </div>
+                        <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                            <span class="text-slate-400 block">الهيكل والوزن</span>
+                            <strong class="text-slate-200 text-sm">معدن وبلاستيك (~410 جم)</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول المقارنة التفصيلية للكاميرا 2 -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 print-card">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-4">
+                    <h3 class="text-lg font-bold text-white">جدول المواصفات الفنية (12 بند)</h3>
+                    <div class="flex flex-wrap items-center gap-2 no-print" data-filter-group="cam2">
+                        <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-600 text-white cursor-pointer">الكل (12)</button>
+                        <button data-filter="diff" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 cursor-pointer">المختلف فقط (8)</button>
+                        <button data-filter="same" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700 cursor-pointer">المتطابق (4)</button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse">
+                        <thead>
+                            <tr class="bg-slate-950/70 text-slate-400 text-xs uppercase border-b border-slate-800">
+                                <th class="py-3.5 px-4 font-bold rounded-tr-xl">وجه المقارنة</th>
+                                <th class="py-3.5 px-4 font-bold">القديمة: DS-2CD2123G0-IU</th>
+                                <th class="py-3.5 px-4 font-bold text-sky-300">المقترحة: DS-2CD1123G0-IUF</th>
+                                <th class="py-3.5 px-4 font-bold rounded-tl-xl">الفارق الفني</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-cam2" class="divide-y divide-slate-800/80 text-sm"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800/80 mt-12 py-6 text-center text-xs text-slate-500 no-print">
+        مقارنة فنية: كاميرات Hikvision (القديمة مقابل البدائل المقترحة) • عرض موضوعي للمواصفات الفنية فقط
+    </footer>
+
+    <script>
+        // بيانات جدول الكاميرا الأولى (Bullet Varifocal) - محايدة بالكامل
+        const cam1Data = [
+            { spec: "السلسلة", old: "Value Series (G0)", new: "Value Series (G2)", diff: "انتقال من جيل G0 إلى جيل G2", isDiff: true },
+            { spec: "الدقة", old: "4 MP (2560 × 1440)", new: "6 MP (3200 × 1800)", diff: "+2 MP", isDiff: true },
+            { spec: "حساس الصورة", old: '1/3" Progressive Scan CMOS', new: '1/2.4" Progressive Scan CMOS', diff: "حساس أكبر حجماً", isDiff: true },
+            { spec: "الإضاءة الليلية", old: "EXIR 2.0 (أشعة تحت حمراء فقط)", new: "Smart Hybrid Light (IR + ضوء أبيض دافئ)", diff: "تغيير من IR فقط إلى إضاءة مزدوجة", isDiff: true },
+            { spec: "العدسة والزوم", old: "Motorized Varifocal 2.8–12 mm", new: "Motorized Varifocal 2.8–12 mm", diff: "مطابق", isDiff: false },
+            { spec: "زاوية الرؤية الأفقية", old: "102° إلى 31°", new: "106° إلى 35.6°", diff: "أوسع بمقدار +4° إلى +4.6°", isDiff: true },
+            { spec: "معدل الإطارات (FPS)", old: "20 fps (4MP)", new: "20 fps (6MP)", diff: "مطابق (20 fps)", isDiff: false },
+            { spec: "الصوت", old: "لا يوجد مايك مدمج", new: "مايك مدمج (Built-in Mic)", diff: "إضافة مايك مدمج", isDiff: true },
+            { spec: "كشف الحركة", old: "Basic Motion Detection", new: "Motion Detection 2.0 (تمييز الإنسان والمركبات)", diff: "إضافة تمييز الإنسان والمركبات", isDiff: true },
+            { spec: "توازن الإضاءة (WDR)", old: "120 dB True WDR", new: "120 dB True WDR", diff: "مطابق", isDiff: false },
+            { spec: "سعة كارت الميموري", old: "حتى 256 GB", new: "حتى 512 GB", diff: "+256 GB (ضعف السعة)", isDiff: true },
+            { spec: "معدل نقل البيانات (Bitrate)", old: "حتى 8 Mbps", new: "حتى 16 Mbps", diff: "+8 Mbps (ضعف المعدل)", isDiff: true },
+            { spec: "استهلاك الطاقة (PoE)", old: "حتى 12.9 W (802.3af)", new: "حتى 12 W (802.3af)", diff: "-0.9 W", isDiff: true },
+            { spec: "خامة الهيكل والوزن", old: "معدن بالكامل (~1035 جم)", new: "معدن وبلاستيك (~750 جم)", diff: "دخول البلاستيك في الهيكل (-285 جم)", isDiff: true },
+            { spec: "درجة الحماية", old: "IP67", new: "IP67", diff: "مطابق", isDiff: false }
+        ];
+
+        // بيانات جدول الكاميرا الثانية (Dome Fixed) - محايدة بالكامل
+        const cam2Data = [
+            { spec: "السلسلة", old: "Pro Series (EasyIP 2.0+)", new: "Value Series", diff: "تغيير من Pro Series إلى Value Series", isDiff: true },
+            { spec: "الدقة", old: "2 MP (1920 × 1080)", new: "2 MP (1920 × 1080)", diff: "مطابق", isDiff: false },
+            { spec: "حساس الصورة", old: '1/2.8" CMOS', new: '1/2.7" CMOS', diff: "اختلاف حجم الحساس (1/2.8 مقابل 1/2.7)", isDiff: true },
+            { spec: "موازنة الإضاءة (WDR)", old: "120 dB True WDR", new: "Digital WDR (DWDR)", diff: "تغيير من True WDR إلى Digital WDR", isDiff: true },
+            { spec: "الأحداث الذكية (Smart Events)", old: "Line Crossing, Intrusion, Face Detection", new: "لا توجد (Basic Motion فقط)", diff: "غياب ميزات Smart Events", isDiff: true },
+            { spec: "عدد البث (Video Streams)", old: "3 Streams", new: "2 Streams", diff: "-1 Stream", isDiff: true },
+            { spec: "التخزين", old: "حتى 128 GB + دعم NAS/ANR", new: "حتى 256 GB (محلي)", diff: "+128 GB محلياً / بدون NAS أو ANR", isDiff: true },
+            { spec: "الصوت", old: "مايك مدمج (Built-in Mic)", new: "مايك مدمج (Built-in Mic)", diff: "مطابق", isDiff: false },
+            { spec: "درجة الحماية", old: "IP67, IK10", new: "IP67, IK10", diff: "مطابق", isDiff: false },
+            { spec: "خامة الهيكل والوزن", old: "معدن (~570 جم)", new: "معدن وبلاستيك (~410 جم)", diff: "دخول البلاستيك في الهيكل (-160 جم)", isDiff: true },
+            { spec: "العدسة ومدى الـ IR", old: "2.8 مم / 30 متر", new: "2.8 مم / 30 متر", diff: "مطابق", isDiff: false },
+            { spec: "معدل نقل البيانات (Bitrate)", old: "حتى 16 Mbps", new: "حتى 8 Mbps", diff: "-8 Mbps (نصف المعدل)", isDiff: true }
+        ];
+
+        function getDiffBadge(isDiff, text) {
+            if (isDiff) {
+                return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 whitespace-nowrap">${text}</span>`;
+            }
+            return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">${text}</span>`;
+        }
+
+        function renderTable(tableId, data, filter = 'all') {
+            const tbody = document.getElementById(tableId);
+            const filtered = data.filter(row => {
+                if (filter === 'all') return true;
+                if (filter === 'diff') return row.isDiff;
+                if (filter === 'same') return !row.isDiff;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-slate-400">لا توجد بنود مطابقة لهذا الفلتر.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(row => `
+                <tr class="hover:bg-slate-800/40 transition-colors">
+                    <td class="py-3.5 px-4 font-bold text-slate-200 whitespace-nowrap">${row.spec}</td>
+                    <td class="py-3.5 px-4 text-slate-300">${row.old}</td>
+                    <td class="py-3.5 px-4 ${row.isDiff ? 'text-white font-semibold' : 'text-slate-300'}">${row.new}</td>
+                    <td class="py-3.5 px-4">${getDiffBadge(row.isDiff, row.diff)}</td>
+                </tr>
+            `).join('');
+        }
+
+        // ربط أزرار الفلترة
+        document.querySelectorAll('[data-filter-group]').forEach(group => {
+            const target = group.dataset.filterGroup;
+            const tableId = target === 'cam1' ? 'table-cam1' : 'table-cam2';
+            const data = target === 'cam1' ? cam1Data : cam2Data;
+
+            group.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    group.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-sky-600', 'text-white');
+                        b.classList.add('bg-slate-800', 'border', 'border-slate-700', 'text-slate-200');
+                    });
+                    btn.classList.remove('bg-slate-800', 'border', 'border-slate-700', 'text-slate-200');
+                    btn.classList.add('bg-sky-600', 'text-white');
+                    renderTable(tableId, data, btn.dataset.filter);
+                });
+            });
+        });
+
+        // التشغيل الأولي
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTable('table-cam1', cam1Data, 'all');
+            renderTable('table-cam2', cam2Data, 'all');
+        });
+    </script>
+</body>
+</html>
